@@ -1,4 +1,5 @@
 import { searchSimilarChunks } from "../services/retrieval.service.js";
+import { generateAnswer } from "../services/llm.service.js";
 
 export async function askQuestion(req, res) {
   try {
@@ -12,12 +13,20 @@ export async function askQuestion(req, res) {
     }
 
     const matches = await searchSimilarChunks(question, 3);
+    
+    const answer = await generateAnswer(question, matches);
 
     return res.status(200).json({
       success: true,
       data: {
         question,
-        matches,
+        answer,
+        sources: matches.map((match) => ({
+            id: match.id,
+            score: match.score,
+            chunkIndex: match.metadata?.chunkIndex,
+            fileName: match.metadata?.fileName,
+        }))
       },
     });
   } catch (error) {
