@@ -1,0 +1,21 @@
+{
+  "name": "simple-rag",
+  "version": "1.0.0",
+  "description": "Simple RAG application using JavaScript, Gemini and Pinecone",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "@pinecone-database/pinecone": "^8.2.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "multer": "^2.2.0",
+    "pdf-parse": "^2.4.5"
+  }
+}
