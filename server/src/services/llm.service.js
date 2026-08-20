@@ -18,7 +18,9 @@ Use ONLY the information provided in the context below.
 If the answer cannot be found in the context, say:
 "I couldn't find the answer in the provided document."
 
-Do not make up information.
+Do not make up information. 
+Answer the question based on the context provided.
+Answer length should be concise and to the point.
 
 CONTEXT:
 ${context}
